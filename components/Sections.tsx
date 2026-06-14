@@ -15,7 +15,9 @@ function Reveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
+      // amount-based + small threshold → reliably fires on mobile native scroll
+      // (negative rootMargin was leaving sections stuck invisible = "missing")
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.8, ease, delay }}
       className={className}
     >
@@ -39,7 +41,7 @@ const Wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-16";
 /* ---- ABOUT + STATS ---------------------------------------------------- */
 export function About() {
   return (
-    <section id="about" className={`${Wrap} py-28 sm:py-36`}>
+    <section id="about" className={`${Wrap} py-20 sm:py-28`}>
       <Label n="01">The work behind the work</Label>
       <Reveal>
         <p className="max-w-3xl font-display text-[clamp(1.7rem,4vw,3rem)] font-medium leading-[1.28] tracking-[-0.01em]">
@@ -98,7 +100,7 @@ export function Ethos() {
 /* ---- WORK ------------------------------------------------------------- */
 export function Work() {
   return (
-    <section id="work" className={`${Wrap} py-28 sm:py-36`}>
+    <section id="work" className={`${Wrap} py-20 sm:py-28`}>
       <Label n="02">Selected work</Label>
       <div className="flex flex-col gap-5">
         {PROJECTS.map((p, i) => (
@@ -148,7 +150,7 @@ export function Work() {
 /* ---- EXPERIENCE ------------------------------------------------------- */
 export function Experience() {
   return (
-    <section id="experience" className={`${Wrap} py-28 sm:py-36`}>
+    <section id="experience" className={`${Wrap} py-20 sm:py-28`}>
       <Label n="03">Trajectory</Label>
       <div className="flex flex-col">
         {EXPERIENCE.map((r, i) => (
@@ -214,7 +216,7 @@ export function Arsenal() {
             key={s.name}
             initial={{ opacity: 0, scale: 0.92 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.4, delay: Math.min(i * 0.015, 0.5), ease }}
             className="inline-flex items-center gap-2 rounded-lg border border-line bg-panel/40 px-4 py-2.5 font-mono text-[0.72rem] text-ink transition-colors hover:border-line-2"
           >
@@ -231,7 +233,7 @@ export function Arsenal() {
 export function Contact() {
   const year = 2026;
   return (
-    <footer id="contact" className={`${Wrap} border-t border-line py-28 sm:py-36`}>
+    <footer id="contact" className={`${Wrap} border-t border-line py-20 sm:py-28`}>
       <Label n="05">Uplink</Label>
       <Reveal>
         <h2 className="font-display text-[clamp(2.8rem,11vw,8rem)] font-medium leading-[0.92] tracking-[-0.02em]">
