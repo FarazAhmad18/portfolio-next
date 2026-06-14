@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ============================================================
+   DARK CYBER-OPERATOR design system.
+   One mood: near-black canvas + a single electric-mint accent.
+   The hero is a bloom-lit wireframe globe (r3f) — text is composed
+   AROUND it, never hidden behind a faint one. Native scroll only.
+   ============================================================ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-base: #06070a; /* near-black canvas */
+  --color-panel: #0b0d12; /* raised surfaces / cards */
+  --color-panel-2: #10131a;
+  --color-ink: #e9eee9; /* primary text */
+  --color-ink-2: #aab2ad; /* secondary text */
+  --color-dim: #6c756f; /* labels / meta */
+  --color-line: rgba(233, 238, 233, 0.1); /* hairlines */
+  --color-line-2: rgba(233, 238, 233, 0.18);
+  --color-acc: #4fe3c1; /* electric mint — the only accent */
+  --color-acc-deep: #1f9c84;
+  --color-acc-glow: #6cf2d6;
+
+  --font-display: var(--font-display); /* Fraunces */
+  --font-sans: var(--font-sans); /* Geist */
+  --font-mono: var(--font-mono); /* Geist Mono */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
-
+html {
+  -webkit-text-size-adjust: 100%;
+  /* native scroll — NO Lenis. iOS momentum stays buttery. */
+  scroll-behavior: smooth;
+  background: var(--color-base);
+  /* clip any horizontal overflow at the root so a wide bg layer can never
+     reveal an edge strip (the bug that plagued the old build). */
+  overflow-x: clip;
+}
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  /* TRANSPARENT — the fixed WebGL canvas is the backdrop and must show through.
+     html keeps the dark fallback (no white flash before the canvas mounts). An
+     opaque body bg here paints OVER the fixed canvas and hides the whole scene. */
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(15px, 1.02vw, 17px);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection {
+  background: var(--color-acc);
+  color: #04130f;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* the operator-console micro-label (mono, tracked-out, dim) */
+.label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+/* a faint scanline/grid texture lever, used sparingly behind sections */
+.hairline {
+  border-top: 1px solid var(--color-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
